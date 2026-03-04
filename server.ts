@@ -14,6 +14,9 @@ const __dirname = path.dirname(__filename);
 
 const db = new Database("database.db");
 const JWT_SECRET = process.env.JWT_SECRET || "tle-reviewer-secret-key";
+if (!process.env.JWT_SECRET) {
+  console.warn("JWT_SECRET is not set in environment variables. Using fallback secret.");
+}
 
 // Initialize database
 db.exec(`
@@ -38,6 +41,11 @@ async function startServer() {
   const PORT = 3000;
 
   app.use(express.json());
+
+  // Health Check
+  app.get("/api/health", (req, res) => {
+    res.json({ status: "ok", timestamp: new Date().toISOString() });
+  });
 
   // Auth Routes
   app.post("/api/auth/register", async (req, res) => {
