@@ -1,0 +1,23 @@
+{
+  "name": "TLE Industrial Arts Reviewer",
+  "short_name": "TLE Review",
+  "description": "A comprehensive review application for students studying TLE - Industrial Arts.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "https://picsum.photos/seed/tle-reviewer/192/192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://picsum.photos/seed/tle-reviewer/512/512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
